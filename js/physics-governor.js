@@ -71,9 +71,15 @@ export function updateGovernorPhysics(state, dt) {
   const targetShaftRpm = Math.min(tach.maxRpm, baseRpm + unalignedSurge);
   tach.shaftRpm += (targetShaftRpm - tach.shaftRpm) * Math.min(1, dt * 5.2);
 
-  // 5. Vehicle speed & smooth lane interpolation
-  const targetLaneY = cfg.lanes[v.lane] ?? cfg.lanes[0];
-  v.y += (targetLaneY - v.y) * Math.min(1, dt * 11);
+  // 5. Vehicle speed & smooth lane/vertical interpolation
+  if (cfg.lanes.length === 1) {
+    const steerSpeed = 165;
+    if (state.input.up) v.targetY = Math.max(210, v.targetY - steerSpeed * dt);
+    if (state.input.down) v.targetY = Math.min(304, v.targetY + steerSpeed * dt);
+  } else {
+    v.targetY = cfg.lanes[v.lane] ?? cfg.lanes[0];
+  }
+  v.y += (v.targetY - v.y) * Math.min(1, dt * 11);
   v.speed = 115 + (tach.shaftRpm / tach.maxRpm) * 210;
   v.wheelAngle += (v.speed / 28) * dt;
   v.bobPhase += dt * (4 + tach.throttle * 6);

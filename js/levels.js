@@ -17,7 +17,7 @@ export const LEVELS = [
     pickupSpawnInterval: 2.7,
     tachometerWindow: 0.68,
     tachometerDriftSpeed: 0.34,
-    ringMomentumRate: 11.8,
+    ringMomentumRate: 5.2,
     flywheelConfigs: [
       {
         id: 'FW-I',
