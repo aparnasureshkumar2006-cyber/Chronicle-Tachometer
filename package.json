@@ -1,0 +1,17 @@
+{
+  "name": "chronicle-tachometer",
+  "version": "1.0.0",
+  "description": "G0761: Chronicle Tachometer - Govern-driven illuminated manuscript 2D HTML5 Canvas vehicle game",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/game.test.mjs"
+  },
+  "keywords": [
+    "html5-canvas",
+    "game",
+    "tachometer",
+    "illuminated-manuscript",
+    "2d-game"
+  ],
+  "license": "MIT"
+}
