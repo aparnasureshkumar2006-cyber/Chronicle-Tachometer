@@ -22,7 +22,7 @@ export function updatePuzzleRings(state, dt, emitParticles) {
 
     // Coupled gear momentum transfer rate
     const throttleFactor = 0.55 + tach.throttle * 0.65;
-    const laneFactor = isActiveLane ? 1.0 : 0.32;
+    const laneFactor = isActiveLane ? 1.0 : 0.38;
 
     if (tach.alignment >= 0.58 && belowRedline) {
       const gain =
